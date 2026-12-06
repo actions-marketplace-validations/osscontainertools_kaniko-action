@@ -105,7 +105,7 @@ jobs:
         ports:
           - 5000:5000
     env:
-      SIGN_IMAGE: registry.gitlab.com/osscontainertools/components/kaniko/sign:release-018d8426701f196bd5dac1f2d816ec7a90981044@sha256:f41302b91c8b93674140c4d707cf78b3beb285416d17fa92a274a2a5ed1c9dd9
+      SIGN_IMAGE: registry.gitlab.com/osscontainertools/components/kaniko/sign:release-40e0333c53d4eb217690994caa4c85183549f2fd@sha256:9f9e57a8d8b34dfc95ddcb034bc5288961441227875575f4d6f28bddf1b364e6
     steps:
       - uses: actions/checkout@v7.0.1
       - id: key
