@@ -1,7 +1,7 @@
 # Multi-arch at native speed: the reusable workflow builds each platform on its
 # own runner and merges them into one index. Later jobs read the index from the
 # `image` output. A user writes
-# `uses: osscontainertools/kaniko-action/.github/workflows/multiarch.yml@ceb92e98221fffab4125600c76fffa6eda8ac17d # v1.1.0`.
+# `uses: osscontainertools/kaniko-action/.github/workflows/multiarch.yml@65efe1c54166f81069a1bedaa1797b92dace7859 # v1.1.1`.
 # The merge job signs the index keylessly and attaches an SBOM to each platform.
 # The runners share no registry but ghcr.io, so pull requests from forks skip it.
 name: test-multiarch
@@ -44,7 +44,7 @@ jobs:
         env:
           IMAGE: ${{ needs.image.outputs.image }}
           IDENTITY: ${{ github.server_url }}/${{ github.repository }}/.github/workflows/multiarch.yml@${{ github.ref }}
-          SIGN_IMAGE: registry.gitlab.com/osscontainertools/components/kaniko/sign:release-018d8426701f196bd5dac1f2d816ec7a90981044@sha256:f41302b91c8b93674140c4d707cf78b3beb285416d17fa92a274a2a5ed1c9dd9
+          SIGN_IMAGE: registry.gitlab.com/osscontainertools/components/kaniko/sign:release-40e0333c53d4eb217690994caa4c85183549f2fd@sha256:9f9e57a8d8b34dfc95ddcb034bc5288961441227875575f4d6f28bddf1b364e6
         run: |
           cosign() {
             docker run --rm --volume "$HOME/.docker:/root/.docker:ro" --entrypoint cosign "$SIGN_IMAGE" "$@" \

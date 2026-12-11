@@ -99,7 +99,7 @@ on:
       sign-image:
         description: Image with cosign, crane, jq and syft that signs the indexes and scans them.
         type: string
-        default: registry.gitlab.com/osscontainertools/components/kaniko/sign:release-018d8426701f196bd5dac1f2d816ec7a90981044@sha256:f41302b91c8b93674140c4d707cf78b3beb285416d17fa92a274a2a5ed1c9dd9
+        default: registry.gitlab.com/osscontainertools/components/kaniko/sign:release-40e0333c53d4eb217690994caa4c85183549f2fd@sha256:9f9e57a8d8b34dfc95ddcb034bc5288961441227875575f4d6f28bddf1b364e6
     secrets:
       COSIGN_PRIVATE_KEY:
         description: Key to sign with, with `cosign` set to `key`.
@@ -155,8 +155,8 @@ jobs:
           INPUT_PREDEFINED_ANNOTATIONS: "true"
           INPUT_RETRIES: "3"
           INPUT_EXTRA_ARGS: ""
-          INPUT_IMAGE: ghcr.io/osscontainertools/kaniko:v1.29.2-debug@sha256:b3cadc638a5b0a7e8ae7b3b76704821b2b5f191163222da401283541c8fa2d41
-          INPUT_BOOTSTRAP_IMAGE: ghcr.io/osscontainertools/kaniko:v1.29.2-bootstrap@sha256:f58026e2f55b7bdc8dd8c702cc92f548b3e5d8c10f7eda4070aed86a0c2cd1e4
+          INPUT_IMAGE: ghcr.io/osscontainertools/kaniko:v1.29.3-debug@sha256:b9229ece04c20943b9e18b01d7d9872ad65dcc633681a5109022f65b545c02a9
+          INPUT_BOOTSTRAP_IMAGE: ghcr.io/osscontainertools/kaniko:v1.29.3-bootstrap@sha256:a1f997286d55d21fc76d4651505fd0587771008c4ef8b6dc42e04d4a8a86c17a
           # The merge job signs.
           INPUT_COSIGN: "off"
           INPUT_COSIGN_KEY: ""
